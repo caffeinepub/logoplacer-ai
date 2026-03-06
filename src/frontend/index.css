@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Brand Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "General Sans";
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+}
+
+/* ─── Design Tokens ───────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* App forces dark mode — industrial precision aesthetic */
+    --background:    0.11 0.008 240;
+    --foreground:    0.94 0.012 210;
+
+    --card:          0.15 0.010 240;
+    --card-foreground: 0.94 0.012 210;
+
+    --popover:       0.18 0.012 240;
+    --popover-foreground: 0.94 0.012 210;
+
+    /* Cyan electric accent */
+    --primary:       0.78 0.18 200;
+    --primary-foreground: 0.08 0.008 240;
+
+    --secondary:     0.20 0.012 240;
+    --secondary-foreground: 0.82 0.015 210;
+
+    --muted:         0.18 0.008 240;
+    --muted-foreground: 0.52 0.022 220;
+
+    --accent:        0.24 0.018 240;
+    --accent-foreground: 0.88 0.020 200;
+
+    --destructive:   0.62 0.22 25;
+    --destructive-foreground: 0.96 0 0;
+
+    --border:        0.26 0.016 240;
+    --input:         0.22 0.012 240;
+    --ring:          0.78 0.18 200;
+
+    /* Chart */
+    --chart-1: 0.78 0.18 200;
+    --chart-2: 0.72 0.16 160;
+    --chart-3: 0.65 0.20 280;
+    --chart-4: 0.80 0.18 85;
+    --chart-5: 0.68 0.22 25;
+
+    /* Sidebar */
+    --sidebar:        0.13 0.010 240;
+    --sidebar-foreground: 0.90 0.010 220;
+    --sidebar-primary: 0.78 0.18 200;
+    --sidebar-primary-foreground: 0.08 0.008 240;
+    --sidebar-accent:  0.20 0.012 240;
+    --sidebar-accent-foreground: 0.88 0.020 200;
+    --sidebar-border:  0.24 0.014 240;
+    --sidebar-ring:    0.78 0.18 200;
+  }
+
+  /* Force dark on html */
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.14 0.010 240);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.32 0.020 240);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.45 0.030 240);
+  }
+}
+
+/* ─── App Utilities ───────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .font-mono-brand {
+    font-family: "Geist Mono", monospace;
+  }
+
+  /* Scanline texture overlay */
+  .scanline {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.03) 2px,
+      oklch(0 0 0 / 0.03) 4px
+    );
+  }
+
+  /* Grid pattern background */
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(0.26 0.016 240 / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.26 0.016 240 / 0.4) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Neon glow effect */
+  .glow-cyan {
+    box-shadow: 0 0 20px oklch(0.78 0.18 200 / 0.3),
+                0 0 60px oklch(0.78 0.18 200 / 0.1);
+  }
+
+  .glow-cyan-text {
+    text-shadow: 0 0 12px oklch(0.78 0.18 200 / 0.6);
+  }
+
+  /* Canvas cursor for drawing */
+  .cursor-crosshair {
+    cursor: crosshair;
+  }
+
+  /* Drag-over highlight */
+  .drop-active {
+    background-color: oklch(0.78 0.18 200 / 0.08);
+    border-color: oklch(0.78 0.18 200 / 0.7) !important;
+  }
+
+  /* Selection rect on canvas */
+  .selection-pulse {
+    animation: selectionPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes selectionPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+}
